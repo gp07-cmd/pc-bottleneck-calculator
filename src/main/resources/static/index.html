@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate and visualize hardware bottlenecks with our real-time skeuomorphic analyzer. Select your CPU and GPU to find the balance.">
+    <title>Bottleneck Calculator | Hardware Diagnostics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="panel">
+        <div class="panel-header">
+            <h1>Hardware Diagnostics</h1>
+            <p class="subtitle">Real-time bottleneck telemetry</p>
+        </div>
+        
+        <div class="panel-body">
+            <div class="left-col">
+                <div class="controls-container">
+                    <h2>System Configuration</h2>
+                    <div class="control-group">
+                        <label for="cpu-input">CPU Model</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="cpu-input" list="cpu-datalist" placeholder="Search CPU...">
+                            <datalist id="cpu-datalist"></datalist>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="gpu-input">GPU Model</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="gpu-input" list="gpu-datalist" placeholder="Search GPU...">
+                            <datalist id="gpu-datalist"></datalist>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <button id="clear-btn" class="clear-btn" type="button">Clear Data</button>
+                    </div>
+                </div>
+
+                <div class="results-container" id="results">
+                    <div class="status-indicator">
+                        <div class="status-light" id="status-light"></div>
+                    </div>
+                    <div class="result-text">
+                        <h2 id="bottleneck-type">Awaiting Configuration</h2>
+                        <p id="bottleneck-message">Provide your system specifications above to analyze telemetry data.</p>
+                        <div id="recommendation-container" class="recommendation-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="speedometer-container">
+                    <div class="glass-reflection"></div>
+                    <div class="speedometer">
+                        <div class="dial"></div>
+                        <div class="ticks"></div>
+                        <div class="needle-base"></div>
+                        <div class="needle" id="needle"></div>
+                        <div class="center-cap">
+                            <div class="inner-cap"></div>
+                        </div>
+                    </div>
+                    <div class="screw top-left"></div>
+                    <div class="screw top-right"></div>
+                    <div class="screw bottom-left"></div>
+                    <div class="screw bottom-right"></div>
+                    <div class="digital-readout" id="percentage-text">0.0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
